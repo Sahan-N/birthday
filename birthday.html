@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:radial-gradient(circle at center,#1a001a,#000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Arial',sans-serif;
+}
+
+#startBtn{
+    padding:18px 45px;
+    font-size:24px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(45deg,#ff006e,#ff4d94);
+    box-shadow:0 0 20px #ff006e;
+    transition:.3s;
+}
+
+#startBtn:hover{
+    transform:scale(1.08);
+}
+
+.scene{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    display:none;
+}
+
+.dot{
+    position:absolute;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#ff4d94;
+    box-shadow:
+        0 0 10px #ff4d94,
+        0 0 20px #ff4d94,
+        0 0 40px #ff4d94;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.4;}
+    to{opacity:1;}
+}
+
+.message{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    z-index:10;
+}
+
+.message h1{
+    font-size:90px;
+    letter-spacing:4px;
+    text-shadow:
+        0 0 10px white,
+        0 0 20px #ff4d94,
+        0 0 40px #ff4d94,
+        0 0 80px #ff4d94;
+    animation:pulse 2s infinite;
+}
+
+.message p{
+    font-size:32px;
+    margin-top:20px;
+    color:#ffd6e7;
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.08);
+    }
+}
+
+.spark{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-700px);
+        opacity:0;
+    }
+}
+
+.center-heart{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    font-size:120px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%,100%{
+        transform:translate(-50%,-50%) scale(1);
+    }
+    50%{
+        transform:translate(-50%,-50%) scale(1.2);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button id="startBtn">Click For Surprise ❤️</button>
+
+<div class="scene" id="scene">
+
+    <div class="message">
+        <h1>HAPPY BIRTHDAY</h1>
+        <p>Wishing You Joy, Success & Happiness ✨</p>
+    </div>
+
+    <div class="center-heart">❤️</div>
+
+</div>
+
+<script>
+const btn = document.getElementById("startBtn");
+const scene = document.getElementById("scene");
+
+btn.addEventListener("click",()=>{
+
+    btn.style.display="none";
+    scene.style.display="block";
+
+    const cx = window.innerWidth/2;
+    const cy = window.innerHeight/2;
+
+    // Heart made of glowing particles
+    for(let i=0;i<900;i++){
+
+        const t = Math.PI*2*i/900;
+
+        const x = 16*Math.pow(Math.sin(t),3);
+        const y =
+            13*Math.cos(t)
+            -5*Math.cos(2*t)
+            -2*Math.cos(3*t)
+            -Math.cos(4*t);
+
+        const dot=document.createElement("div");
+        dot.className="dot";
+
+        dot.style.left=(cx+x*22)+"px";
+        dot.style.top=(cy-y*22)+"px";
+
+        dot.style.animationDelay=Math.random()*2+"s";
+
+        scene.appendChild(dot);
+    }
+
+    // Floating sparkles
+    setInterval(()=>{
+        const spark=document.createElement("div");
+
+        spark.className="spark";
+        spark.innerHTML=["✨","⭐","💖","🎉","🎂"][Math.floor(Math.random()*5)];
+
+        spark.style.left=Math.random()*window.innerWidth+"px";
+        spark.style.top=window.innerHeight+"px";
+        spark.style.fontSize=(20+Math.random()*30)+"px";
+
+        scene.appendChild(spark);
+
+        setTimeout(()=>{
+            spark.remove();
+        },6000);
+
+    },120);
+});
+</script>
+
+</body>
+</html>
